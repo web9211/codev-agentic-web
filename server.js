@@ -1992,10 +1992,10 @@ app.post("/api/ai/generate-post", async (req, res) => {
 // CONFLUENCE_SPACE_KEY. No credentials are hard-coded.
 // --------------------------------------------------
 
-const CONFLUENCE_BASE_URL = "https://kartik921135.atlassian.net";
-const CONFLUENCE_EMAIL = "kartiksingh912235@gmail.com";
-const CONFLUENCE_API_TOKEN = "ATATT3xFfGF0RGF2EVBz4ClrQrDdZUcNXCkxi6x30LyiAu4lIRZpriQz1k4Ao6idR_8qazJNt6MR1Q9AV5vg9XM1-XISbr23QODeAQ_eayf0lQc0SHaphypOw4Jnj7xp5qcDUwLNW8DH1Z09SQnutMfQpwW674htfqTVSIsKLWYcT9MCl5f4xto=30562933";
-const CONFLUENCE_SPACE_ID = "458756";
+const CONFLUENCE_BASE_URL = process.env.CONFLUENCE_BASE_URL || "";
+const CONFLUENCE_EMAIL = process.env.CONFLUENCE_EMAIL || "";
+const CONFLUENCE_API_TOKEN = process.env.CONFLUENCE_API_TOKEN || "";
+const CONFLUENCE_SPACE_ID = process.env.CONFLUENCE_SPACE_ID || "";
 
 async function getArticleSessionUser(req) {
     const cookies = req.headers.cookie || "";
