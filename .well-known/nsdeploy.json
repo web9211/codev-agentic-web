@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "codev",
+      "front_man": "codev_front_agent",
+      "aliases": [
+        "codev",
+        "codev_front_agent"
+      ],
+      "url": "codev"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

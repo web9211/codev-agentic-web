@@ -1,0 +1,35 @@
+<button
+  type="button"
+  id="control-center-launcher"
+  class="control-center-launcher"
+  aria-controls="assistant-panel"
+  aria-expanded="false"
+>
+  <span aria-hidden="true">✦</span> Control Center
+</button>
+
+<section id="assistant-panel" class="assistant-control-panel" aria-label="Codev Control Center" hidden>
+  <header id="assistant-titlebar" class="assistant-titlebar">
+    <div>
+      <strong>Codev Control Center</strong>
+      <span>Posts · Articles · Profile</span>
+    </div>
+    <div class="assistant-panel-buttons">
+      <button type="button" id="assistant-minimize" aria-label="Minimize assistant">−</button>
+      <button type="button" id="assistant-close" aria-label="Close assistant">×</button>
+    </div>
+  </header>
+
+  <p id="assistant-status" class="assistant-status" role="status">
+    Connecting Codev Assistant…
+  </p>
+
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>

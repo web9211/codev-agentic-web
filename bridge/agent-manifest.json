@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "codev"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,28 @@
+modules:
+  macro:
+    - key: codev-articles
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: codev articles
+      description: Browse developer articles from codev
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+app:
+  id: ari:cloud:ecosystem::app/fd03664c-5980-4720-9c7f-8abce6b7a7b2
+  runtime:
+    name: nodejs22.x
+
+permissions:
+  external:
+    fetch:
+      backend:
+        - address: https://codev-dabb.onrender.com

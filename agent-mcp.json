@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "codev",
+  "front_man": "codev_front_agent",
+  "available": false,
+  "reason": "Codev currently exposes its agent through the browser runtime and authenticated site actions."
+}

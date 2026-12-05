@@ -1,0 +1,92 @@
+{
+  "brand": "codev Assistant",
+  "networks": [
+    {
+      "name": "codev",
+      "front_man": "codev_front_agent",
+      "hocon": "./codev.network.json",
+      "description": "Manage Codev community posts and articles, and find information from your own Codev content.",
+      "tags": [
+        "codev",
+        "community",
+        "agentic-web"
+      ],
+      "sample_queries": [
+        "Show me my Codev posts.",
+        "Create a community offer post.",
+        "Show me my Confluence articles.",
+        "Help me update an article.",
+        "Find information in my Codev content."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/api/agent/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agent-atlas-phi.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only explicitly listed partner origins are permitted. Visitors must consent before partner calls. Send only concise, non-sensitive task context."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "codev",
+    "front_man": "codev_front_agent",
+    "available": false,
+    "reason": "Codev currently exposes its agent through the browser runtime and authenticated site actions."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "codev",
+        "front_man": "codev_front_agent",
+        "aliases": [
+          "codev",
+          "codev_front_agent"
+        ],
+        "url": "codev"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_my_posts",
+      "create_post",
+      "update_post",
+      "delete_post",
+      "get_my_articles",
+      "create_article",
+      "update_article",
+      "delete_article",
+      "get_my_profile",
+      "update_my_profile",
+      "show_dashboard_content",
+      "get_agent_atlas_link"
+    ]
+  }
+}
