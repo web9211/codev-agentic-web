@@ -27,14 +27,19 @@ app.use(
 app.use(express.static(path.join(__dirname, "public")));
 
 const pool = mysql2.createPool({
-    host: "localhost",
-    port: 3306,
-    user: "root",
-    password: "",
-    database: "commonly_db",
+    host: process.env.TIDB_HOST,
+    port: Number(process.env.TIDB_PORT || 4000),
+    user: process.env.TIDB_USER,
+    password: process.env.TIDB_PASSWORD,
+    database: process.env.TIDB_DATABASE || "commonly_db",
+
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+
+    ssl: {
+        minVersion: "TLSv1.2"
+    }
 });
 
 
