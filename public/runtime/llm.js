@@ -183,6 +183,16 @@ export class LlmClient {
     let model = null;
 
     const handleChunk = (json) => {
+      if (json.error) {
+        const message = typeof json.error === "string"
+          ? json.error
+          : json.error.message;
+
+        throw new Error(
+          message || "The AI router returned a streaming error."
+        );
+      }
+
       if (json.model) model = json.model;
       if (json.usage) usage = json.usage;
       const choice = json.choices?.[0];
