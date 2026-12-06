@@ -31,15 +31,16 @@ const pool = mysql2.createPool({
     port: Number(process.env.TIDB_PORT || 4000),
     user: process.env.TIDB_USER,
     password: process.env.TIDB_PASSWORD,
-    database: process.env.TIDB_DATABASE || "commonly_db",
-
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0,
+    database: process.env.TIDB_DATABASE || "codev_db",
 
     ssl: {
-        minVersion: "TLSv1.2"
-    }
+        minVersion: "TLSv1.2",
+        rejectUnauthorized: true
+    },
+
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0
 });
 
 
