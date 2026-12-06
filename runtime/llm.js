@@ -219,26 +219,15 @@ export class LlmClient {
       if (choice.finish_reason) finishReason = choice.finish_reason;
     };
 
+    let json;
+
     try {
-      for (;;) {
-        const { value, done } = await reader.read();
-        signal?.throwIfAborted();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        let nl;
-        while ((nl = buf.indexOf("\n")) >= 0) {
-          const line = buf.slice(0, nl).trim();
-          buf = buf.slice(nl + 1);
-          if (!line || !line.startsWith("data:")) continue;
-          const payload = line.slice(5).trim();
-          if (payload === "[DONE]") continue;
-          try {
-            handleChunk(JSON.parse(payload));
-          } catch {
-            /* ignore malformed keep-alive lines */
-          }
-        }
-      }
+      json = JSON.parse(payload);
+    } catch {
+      /* Ignore malformed keep-alive lines. */
+      continue;
+    }
+    handleChunk(json);
     } finally {
       signal?.removeEventListener("abort", cancel);
     }
