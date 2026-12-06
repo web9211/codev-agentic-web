@@ -219,14 +219,36 @@ export async function buildToolTable(ctx, spec, chain, parentSpan) {
   }
   // Publisher opt-in: expose selected website actions as model tools. websiteToolRefusal
   // says which ones this network may call.
-  for (const action of ctx.actions?.catalog({ base: ctx.baseOrigin, network: network.name }) || []) {
+  const allowedAgentActions =
+  network.config.agent_actions?.[spec.name] || [];
+
+  for (const action of ctx.actions?.catalog({
+    base: ctx.baseOrigin,
+    network: network.name
+  }) || []) {
+
+    if (!allowedAgentActions.includes(action.name)) continue;
+
     if (websiteToolRefusal(ctx, action)) continue;
+
     const name = `website_${action.name}`;
-    if (toolByName.has(name)) throw new Error(`Duplicate website tool: ${name}`);
-    toolByName.set(name, { kind: "website", ref: action.ref, parallelSafe: false });
-    toolSchemas.push(schemaFor(name, { description: action.description, parameters: action.inputSchema }));
+
+    if (toolByName.has(name)) {
+      throw new Error(`Duplicate website tool: ${name}`);
+    }
+
+    toolByName.set(name, {
+      kind: "website",
+      ref: action.ref,
+      parallelSafe: false
+    });
+
+    toolSchemas.push(schemaFor(name, {
+      description: action.description,
+      parameters: action.inputSchema
+    }));
   }
-  if (network.config?.cruse) {
+  if (network.config?.cruse && spec.name === network.findFrontMan()) {
     toolByName.set("render_cruse", { kind: "presentation", parallelSafe: false });
     toolSchemas.push(schemaFor("render_cruse", {
       description: "Create CRUSE widgets for this response when a visual component is useful. Use forms only to collect genuinely necessary information that the user must provide. Do not create forms for creative content the agent can generate itself. For writing or article requests, generate the content and use the relevant website action; do not ask the user to fill required creative fields. You may also present tables, choices, reports or other supported components. This tool presents information or collects necessary input; it does not execute website operations.",
