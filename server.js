@@ -2333,10 +2333,16 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
     } catch (error) {
         console.error("Codev agent Groq router error:", error.message);
 
-        const isRateLimited =
-            Number(error.status || error.statusCode) === 429;
-
-        const message = isRateLimited
+        const errorStatus = Number(error.status || error.statusCode);
+      const isRateLimited =
+        errorStatus === 429 ||
+        (
+          errorStatus === 413 &&
+          /rate_limit_exceeded|input tokens per minute|ITPM/i.test(
+            error.message || ""
+          )
+        );
+      const message = isRateLimited
             ? "The Codev assistant is temporarily rate-limited. Please retry shortly."
             : "The Codev assistant is temporarily unavailable.";
 
