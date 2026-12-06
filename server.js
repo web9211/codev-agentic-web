@@ -2283,6 +2283,24 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
         if (!groq) {
             return res.status(503).type("text/plain").send("The Codev assistant is not configured.");
         }
+      const messageBytes = Buffer.byteLength(
+        JSON.stringify(messages),
+        "utf8"
+      );
+
+      const toolBytes = Buffer.byteLength(
+        JSON.stringify(body.tools || []),
+        "utf8"
+      );
+
+      console.log("Agent Groq request diagnostics:", {
+        messageCount: messages.length,
+        messageBytes,
+        toolCount: body.tools?.length || 0,
+        toolBytes,
+        totalBytes: messageBytes + toolBytes
+      });
+      
       const completion = await groq.chat.completions.create({
         model: AGENT_GROQ_MODEL,
         messages,
