@@ -2272,13 +2272,88 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
             return res.status(400).type("text/plain").send("Invalid agent tools.");
         }
 
-        const messages = body.messages.map(message => ({
-            role: message.role,
-            content: message.content,
-            ...(message.tool_calls ? { tool_calls: message.tool_calls } : {}),
-            ...(message.tool_call_id ? { tool_call_id: message.tool_call_id } : {}),
-            ...(message.name ? { name: message.name } : {})
-        }));
+                // Keep the active user turn and its tool-call/result pairs intact.
+        // Carry forward only a small amount of plain-text context from earlier turns.
+        const sourceMessages = body.messages;
+        let latestUserIndex = -1;
+
+        for (let i = sourceMessages.length - 1; i >= 0; i--) {
+            if (sourceMessages[i]?.role === "user") {
+                latestUserIndex = i;
+                break;
+            }
+        }
+
+        if (latestUserIndex < 0) {
+            return res.status(400).type("text/plain").send("A user message is required.");
+        }
+
+        const systemMessages = sourceMessages
+            .filter(message => message?.role === "system")
+            .map(message => ({
+                role: "system",
+                content: message.content
+            }));
+
+        const priorContext = sourceMessages
+            .slice(0, latestUserIndex)
+            .filter(message =>
+                (message?.role === "user" || message?.role === "assistant") &&
+                !message?.tool_calls &&
+                typeof message?.content === "string" &&
+                message.content.trim()
+            )
+            .slice(-2)
+            .map(message => ({
+                role: message.role,
+                content: message.content.slice(0, 500)
+            }));
+
+        // Preserve the entire active turn, including tool calls and their results.
+        const activeTurn = sourceMessages
+            .slice(latestUserIndex)
+            .filter(message => message?.role !== "system")
+            .map(message => ({
+                role: message.role,
+                content: message.content,
+                ...(message.tool_calls ? { tool_calls: message.tool_calls } : {}),
+                ...(message.tool_call_id ? { tool_call_id: message.tool_call_id } : {}),
+                ...(message.name ? { name: message.name } : {})
+            }));
+
+        const messages = [
+            ...systemMessages,
+            ...priorContext,
+            ...activeTurn
+        ];
+
+        // Preserve tool names and JSON-schema constraints while reducing descriptions.
+        const compactToolSchema = (value) => {
+            if (Array.isArray(value)) {
+                return value.map(compactToolSchema);
+            }
+
+            if (!value || typeof value !== "object") {
+                return value;
+            }
+
+            const result = {};
+
+            for (const [key, item] of Object.entries(value)) {
+                if (key === "description" && typeof item === "string") {
+                    const limit = 160;
+                    result[key] = item.length > limit
+                        ? item.slice(0, limit - 1).trimEnd() + "…"
+                        : item;
+                } else {
+                    result[key] = compactToolSchema(item);
+                }
+            }
+
+            return result;
+        };
+
+        const tools = (body.tools || []).map(compactToolSchema);
 
         if (!groq) {
             return res.status(503).type("text/plain").send("The Codev assistant is not configured.");
@@ -2287,16 +2362,15 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
         JSON.stringify(messages),
         "utf8"
       );
-
       const toolBytes = Buffer.byteLength(
-        JSON.stringify(body.tools || []),
+        JSON.stringify(tools),
         "utf8"
       );
 
       console.log("Agent Groq request diagnostics:", {
         messageCount: messages.length,
         messageBytes,
-        toolCount: body.tools?.length || 0,
+        toolCount: tools.length,
         toolBytes,
         totalBytes: messageBytes + toolBytes
       });
@@ -2305,8 +2379,8 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
         model: AGENT_GROQ_MODEL,
         messages,
         max_completion_tokens: 700,
-        ...(body.tools?.length ? {
-          tools: body.tools,
+        ...(tools.length ? {
+          tools,
           tool_choice: "auto"
         } : {}),
         stream: true
