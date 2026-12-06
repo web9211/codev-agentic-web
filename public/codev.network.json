@@ -13,6 +13,26 @@
     "model_name": "alibaba/qwen3.8-flash"
   },
   "max_steps": 12,
+  "agent_actions": {
+  "codev_front_agent": [
+    "get_my_profile",
+    "update_my_profile",
+    "show_dashboard_content",
+    "get_agent_atlas_link"
+  ],
+  "codev_posts_agent": [
+    "get_my_posts",
+    "create_post",
+    "update_post",
+    "delete_post"
+  ],
+  "codev_articles_agent": [
+    "get_my_articles",
+    "create_article",
+    "update_article",
+    "delete_article"
+  ]
+  },
   "cruse": {
     "version": 1
   },
