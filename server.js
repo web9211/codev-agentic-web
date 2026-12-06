@@ -891,14 +891,14 @@ app.post("/api/posts", async (req, res) => {
         await connection.beginTransaction();
 
         await connection.execute(
-            `INSERT IGNORE INTO commonly_memberships (user_id, plan, expires_at)
+            `INSERT IGNORE INTO codev_memberships (user_id, plan, expires_at)
              VALUES (?, 'FREE', NULL)`,
             [userId]
         );
 
         const [membershipRows] = await connection.execute(
             `SELECT plan, expires_at
-             FROM commonly_memberships
+             FROM codev_memberships
              WHERE user_id = ?
              FOR UPDATE`,
             [userId]
@@ -1408,7 +1408,7 @@ async function paypalRequest(settings, token, endpoint, options = {}) {
 
 async function ensureMembershipRow(userId) {
     await pool.execute(
-        `INSERT IGNORE INTO commonly_memberships (user_id, plan, expires_at)
+        `INSERT IGNORE INTO codev_memberships (user_id, plan, expires_at)
          VALUES (?, 'FREE', NULL)`,
         [userId]
     );
@@ -1418,7 +1418,7 @@ async function readMembership(userId) {
     await ensureMembershipRow(userId);
     const [rows] = await pool.execute(
         `SELECT plan, expires_at
-         FROM commonly_memberships
+         FROM codev_memberships
          WHERE user_id = ?
          LIMIT 1`,
         [userId]
@@ -1472,7 +1472,7 @@ async function ensurePublicVisibilityColumns() {
 // Create persistent tables without changing the existing account/post tables.
 async function ensureCodevCommerceTables() {
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS commonly_memberships (
+        CREATE TABLE IF NOT EXISTS codev_memberships (
             user_id BIGINT NOT NULL PRIMARY KEY,
             plan VARCHAR(12) NOT NULL DEFAULT 'FREE',
             expires_at DATETIME NULL,
@@ -1482,7 +1482,7 @@ async function ensureCodevCommerceTables() {
     `);
 
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS commonly_payments (
+        CREATE TABLE IF NOT EXISTS codev_payments (
             payment_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
             user_id BIGINT NOT NULL,
             paypal_order_id VARCHAR(80) NOT NULL,
@@ -1499,7 +1499,7 @@ async function ensureCodevCommerceTables() {
     `);
 
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS commonly_ai_usage (
+        CREATE TABLE IF NOT EXISTS codev_ai_usage (
             user_id BIGINT NOT NULL,
             usage_date DATE NOT NULL,
             request_count INT NOT NULL DEFAULT 0,
@@ -1570,7 +1570,7 @@ app.post("/api/paypal/create-order", async (req, res) => {
 
         if (!order.id) throw new Error("PayPal did not return an order ID.");
         await pool.execute(
-            `INSERT INTO commonly_payments
+            `INSERT INTO codev_payments
                 (user_id, paypal_order_id, amount, currency, status)
              VALUES (?, ?, ?, ?, 'CREATED')`,
             [user.user_id, order.id, settings.price, settings.currency]
@@ -1598,7 +1598,7 @@ app.post("/api/paypal/capture-order", async (req, res) => {
         }
 
         const [existingRows] = await pool.execute(
-            `SELECT * FROM commonly_payments
+            `SELECT * FROM codev_payments
              WHERE paypal_order_id = ? AND user_id = ? LIMIT 1`,
             [orderId, user.user_id]
         );
@@ -1653,7 +1653,7 @@ app.post("/api/paypal/capture-order", async (req, res) => {
 
         const [lockedPayments] = await connection.execute(
             `SELECT status, membership_granted_at
-             FROM commonly_payments
+             FROM codev_payments
              WHERE paypal_order_id = ? AND user_id = ?
              FOR UPDATE`,
             [orderId, user.user_id]
@@ -1662,12 +1662,12 @@ app.post("/api/paypal/capture-order", async (req, res) => {
 
         if (locked.status !== "COMPLETED" || !locked.membership_granted_at) {
             await connection.execute(
-                `INSERT IGNORE INTO commonly_memberships (user_id, plan, expires_at)
+                `INSERT IGNORE INTO codev_memberships (user_id, plan, expires_at)
                  VALUES (?, 'FREE', NULL)`,
                 [user.user_id]
             );
             const [membershipRows] = await connection.execute(
-                `SELECT expires_at FROM commonly_memberships
+                `SELECT expires_at FROM codev_memberships
                  WHERE user_id = ? FOR UPDATE`,
                 [user.user_id]
             );
@@ -1679,13 +1679,13 @@ app.post("/api/paypal/capture-order", async (req, res) => {
             baseDate.setDate(baseDate.getDate() + 30);
 
             await connection.execute(
-                `UPDATE commonly_memberships
+                `UPDATE codev_memberships
                  SET plan = 'PLUS', expires_at = ?
                  WHERE user_id = ?`,
                 [baseDate.toISOString().slice(0, 19).replace("T", " "), user.user_id]
             );
             await connection.execute(
-                `UPDATE commonly_payments
+                `UPDATE codev_payments
                  SET status = 'COMPLETED', paypal_capture_id = ?,
                      captured_at = UTC_TIMESTAMP(), membership_granted_at = UTC_TIMESTAMP()
                  WHERE paypal_order_id = ? AND user_id = ?`,
@@ -1758,7 +1758,7 @@ app.post("/api/ai/generate-post", async (req, res) => {
         }
 
         const [usageRows] = await pool.execute(
-            `SELECT request_count FROM commonly_ai_usage
+            `SELECT request_count FROM codev_ai_usage
              WHERE user_id = ? AND usage_date = UTC_DATE()`,
             [user.user_id]
         );
@@ -1971,7 +1971,7 @@ app.post("/api/ai/generate-post", async (req, res) => {
         console.log("AI draft generated by:", winner.provider);
 
         await pool.execute(
-            `INSERT INTO commonly_ai_usage (user_id, usage_date, request_count)
+            `INSERT INTO codev_ai_usage (user_id, usage_date, request_count)
              VALUES (?, UTC_DATE(), 1)
              ON DUPLICATE KEY UPDATE request_count = request_count + 1`,
             [user.user_id]
