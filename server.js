@@ -2283,17 +2283,17 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
         if (!groq) {
             return res.status(503).type("text/plain").send("The Codev assistant is not configured.");
         }
-
-        const completion = await groq.chat.completions.create({
-            model: AGENT_GROQ_MODEL,
-            messages,
-            ...(body.tools?.length ? {
-                tools: body.tools,
-                tool_choice: "auto"
-            } : {}),
-            stream: true
-        });
-
+      const completion = await groq.chat.completions.create({
+        model: AGENT_GROQ_MODEL,
+        messages,
+        max_completion_tokens: 700,
+        ...(body.tools?.length ? {
+          tools: body.tools,
+          tool_choice: "auto"
+        } : {}),
+        stream: true
+      });
+        
         res.status(200);
         res.set({
             "Content-Type": "text/event-stream; charset=utf-8",
@@ -2314,16 +2314,26 @@ app.post("/api/agent/v1/chat/completions", async (req, res) => {
         }
     } catch (error) {
         console.error("Codev agent Groq router error:", error.message);
+
+        const isRateLimited =
+            Number(error.status || error.statusCode) === 429;
+
+        const message = isRateLimited
+            ? "The Codev assistant is temporarily rate-limited. Please retry shortly."
+            : "The Codev assistant is temporarily unavailable.";
+
         if (res.headersSent) {
             if (!res.destroyed) {
                 res.write("data: " + JSON.stringify({
-                    error: { message: "The Codev assistant could not complete this request." }
+                    error: { message }
                 }) + "\n\n");
                 res.write("data: [DONE]\n\n");
                 res.end();
             }
         } else {
-            res.status(500).type("text/plain").send("The Codev assistant is temporarily unavailable.");
+            res.status(isRateLimited ? 429 : 500)
+                .type("text/plain")
+                .send(message);
         }
     }
 });
