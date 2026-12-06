@@ -233,11 +233,17 @@ export class LlmClient {
           if (!line || !line.startsWith("data:")) continue;
           const payload = line.slice(5).trim();
           if (payload === "[DONE]") continue;
+
+          let json;
+
           try {
-            handleChunk(JSON.parse(payload));
+            json = JSON.parse(payload);
           } catch {
-            /* ignore malformed keep-alive lines */
+            /* Ignore malformed keep-alive lines. */
+            continue;
           }
+
+          handleChunk(json);
         }
       }
     } finally {
