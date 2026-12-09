@@ -259,7 +259,7 @@ app.post("/login", async function(req, res) {
 
         res.setHeader(
             "Set-Cookie",
-            `session=${sessionId}; Path=/; HttpOnly; SameSite=None; Max-Age=86400${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
+            `session=${sessionId}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
         );
 
         res.json({
