@@ -1,59 +1,79 @@
-codev
+#codev
 
-An agent-enabled developer platform for collaboration, knowledge, and intelligent workflows.
+An agent-enabled developer platform connecting technical knowledge, collaboration, and intelligent workflows.
 
-codev brings developer collaboration, technical knowledge, and agent-assisted application workflows into one platform. It combines a structured developer workspace with a natural-language Control Center, enabling users to work through both conventional interfaces and AI-powered interactions.
+codev brings developer collaboration, technical knowledge management, and AI-assisted application workflows into one unified platform.
 
-Developers can contribute and discover resources, publish technical articles, manage their activity, and delegate supported application tasks to AI agents. Through its agent architecture and external agent interoperability, codev explores a more connected way for people and agents to work together across the web.
+Developers can publish and discover community contributions, create and manage technical articles, and interact with application capabilities through a natural-language Control Center powered by a coordinating agent and specialised agents.
 
-Platform: "codev" (https://codev-agentic-web.onrender.com)
-Source Code: "GitHub Repository" (https://github.com/web9211/codev-agentic-web)
+A central part of codev is its integration with Atlassian Confluence. Through an Atlassian Forge macro, developer articles managed through codev can be discovered and explored directly inside Confluence pages. This connects a dedicated developer knowledge experience with an established collaborative documentation environment.
+
+The platform also explores agent interoperability through its multi-agent architecture and consent-based interaction with an independent external agent, Agent Atlas.
+
+Project links
+
+- Live platform: https://codev-agentic-web.onrender.com
+- Source code: https://github.com/web9211/codev-agentic-web
+- Agent manifest: https://codev-agentic-web.onrender.com/agent-manifest.json
+- Agent network configuration: https://codev-agentic-web.onrender.com/codev.network.json
 
 ---
 
-1. Project Overview
+##1. Project Overview
 
-codev is a full-stack, agent-enabled developer platform designed to bring collaboration, technical knowledge management, and AI-assisted workflows into a unified environment.
+codev is a full-stack developer platform designed to connect three important parts of the software development experience:
 
-Rather than treating AI as a separate chatbot, codev integrates agent capabilities into the platform itself. Its Control Center provides a natural-language interface through which users can request application operations. A coordinating agent interprets requests, delegates work to specialist capabilities, and interacts with the platform through authenticated actions.
+- Developer collaboration: A structured environment for sharing offers, requesting assistance, and discovering community contributions.
+- Technical knowledge: A dedicated developer article system connected to Atlassian Confluence.
+- Agent-assisted workflows: A natural-language Control Center that coordinates specialised agents to perform supported application operations.
 
-The platform brings together three connected areas:
+Rather than treating AI as an isolated chatbot, codev integrates agent capabilities into its application architecture. Users can interact with supported platform functionality through natural-language instructions while retaining access to conventional interfaces.
 
-- Developer Collaboration: A structured environment for publishing offers, requesting assistance, and discovering contributions from other members.
-- Technical Knowledge: A dedicated article experience integrated with Atlassian Confluence.
-- Agentic Interaction: A Control Center that lets users manage supported platform operations through natural-language instructions, with an architecture designed for agent interoperability.
+The platform's knowledge experience is particularly important. Technical articles are managed through codev and connected to Confluence, where the "codev-articles" Forge macro makes developer knowledge available within Confluence pages.
 
-codev is built around a central idea: developer platforms should not only provide tools and information; they should also make application capabilities accessible to intelligent agents under user control.
+The result is a platform that combines developer collaboration, knowledge discovery, documentation integration, and controlled agent execution.
 
-2. Product Vision and Engineering Approach
+##2. Product Vision and Engineering Principles
 
-Modern developer workflows involve more than writing code. Developers also exchange knowledge, coordinate contributions, manage information, and work across multiple applications. These activities often remain separated across different interfaces and tools.
+Software teams work across multiple environments to exchange technical knowledge, coordinate contributions, maintain documentation, and complete application tasks.
 
-codev brings important parts of this experience into one platform while introducing an agent-based interaction layer.
+These activities are often distributed across separate tools and interfaces. codev explores a more connected approach by bringing developer collaboration, technical knowledge, and agent-assisted application operations into one environment.
 
-Its engineering approach focuses on four principles:
+Its engineering approach is guided by five principles.
 
-Unified developer experience
+2.1 Unified Developer Experience
 
-Collaboration, technical articles, member activity, and application management are accessible through a consistent platform rather than disconnected features.
+Developer collaboration, technical articles, member activity, and supported application-management operations are accessible through a consistent workspace.
 
-Native agent integration
+2.2 Knowledge Connected to Existing Workflows
 
-AI capabilities are integrated into application workflows. The Control Center is designed to interpret user intent and invoke actual platform operations instead of merely returning conversational suggestions.
+Technical knowledge should be useful wherever developers work.
 
-Interoperability
+The Confluence integration connects codev's article experience with Atlassian's documentation environment, allowing developer articles to be explored directly within Confluence pages.
 
-The architecture supports interaction with external agent systems, including Agent Atlas, extending the platform beyond a self-contained assistant experience.
+2.3 Agents That Perform Supported Application Operations
 
-User authority and controlled execution
+The Control Center is designed to do more than generate conversational responses.
 
-Agent operations use authenticated application actions. Sensitive content-management operations require user confirmation, and external agent interactions are governed by consent and limited task context.
+It interprets user requests, delegates appropriate tasks to specialist agents, and invokes registered application actions backed by the Codev backend.
+
+2.4 Interoperability With Defined Boundaries
+
+codev supports interaction with an independent external agent, Agent Atlas.
+
+External communication follows an explicit consent process, and external responses cannot override codev's application rules or authenticated operations.
+
+2.5 User Authority and Verifiable Execution
+
+Agent operations remain subject to application authentication, ownership checks, validation, and confirmation requirements.
+
+The backend remains the source of truth for application state and operation results.
 
 3. Core Platform Capabilities
 
-Developer Workspace
+3.1 Developer Workspace
 
-A unified interface provides access to the platform's main areas:
+The main workspace provides access to the platform's principal areas:
 
 - Home and Explore
 - Offers and Requests
@@ -62,56 +82,126 @@ A unified interface provides access to the platform's main areas:
 - Developer Profile
 - Agentic Control Center
 
-Offers and Requests
+3.2 Developer Collaboration
 
-Members can publish offers describing assistance, skills, or resources they can contribute, and requests describing the assistance or resources they need. These structured posts support discovery and collaboration across the platform.
+Members can publish:
 
-Technical Knowledge and Articles
+- Offers: Assistance, skills, or resources they can contribute.
+- Requests: Assistance, resources, or knowledge they need.
 
-codev provides a dedicated technical article experience for sharing developer-focused knowledge. Article content is integrated with Atlassian Confluence, allowing the platform to connect its article workflows with an established documentation environment.
+These structured community posts support discovery and collaboration between developers.
 
-Agentic Control Center
+3.3 Technical Knowledge and Articles
 
-The Control Center is a central part of codev's architecture. Users can issue natural-language instructions to manage supported platform operations.
+codev provides a dedicated environment for creating, discovering, and managing developer-focused technical articles.
 
-Its implemented capabilities include retrieving, creating, updating, and deleting supported posts and articles, managing profile information, and displaying dashboard content. Operations are performed through application actions backed by the platform's APIs, with authentication and ownership checks enforced by the backend.
+The article system connects application metadata and article workflows with Atlassian Confluence, where the article content is maintained.
 
-Agent Atlas Interoperability
+3.4 Atlassian Confluence Integration
 
-codev supports interaction with Agent Atlas as an external agent. This extends the platform's agentic workflow beyond its internal capabilities and demonstrates how separate agent systems can collaborate through controlled interactions.
+The "codev-articles" Forge macro brings codev's developer article experience directly into Confluence pages.
 
-External interactions are consent-based, and responses from external agents are treated as untrusted input rather than as instructions that can override platform controls.
+The implemented macro supports:
 
-Atlassian Confluence Integration
+- Retrieving developer articles through the Codev backend.
+- Searching article titles, authors, tags, and content.
+- Filtering articles by topic.
+- Viewing article previews.
+- Expanding article content.
+- Loading additional articles through pagination.
+- Opening the full article in Confluence.
 
-The "codev-articles" Forge macro brings codev developer articles into Confluence. Users can view the integrated article experience directly within a Confluence page, including article previews.
+This integration connects codev's developer knowledge environment with the documentation tools used by software teams.
 
-codev PLUS and AI-Assisted Features
+3.5 Agentic Control Center
 
-codev PLUS provides expanded platform capabilities, including the AI-assisted post creator. The platform also integrates membership and PayPal payment workflows.
+The Control Center provides a natural-language interface for interacting with supported platform operations.
 
----
+Its implemented capabilities include:
 
-4. Demo Account
+- Retrieving and displaying supported community posts.
+- Creating, updating, and deleting supported posts.
+- Retrieving and managing supported technical articles.
+- Managing supported profile information.
+- Displaying relevant dashboard content.
 
-A shared demo account is available to explore the platform and test PLUS-enabled functionality.
+Requests are routed through registered application actions and authenticated backend APIs.
 
-Detail| Demo access
-Email| "user@gmail.com"
-Password| "12345678"
+3.6 Multi-Agent Coordination
+
+codev uses a coordinating agent and specialist agents to separate responsibilities.
+
+The front agent interprets user requests and delegates post-related and article-related tasks to their respective specialists.
+
+This architecture separates task coordination from the application operations used to complete the work.
+
+3.7 Agent Atlas Interoperability
+
+codev can interact with Agent Atlas as an independent external agent.
+
+The integration supports consent-based requests for appropriate agent discovery, comparison, and evaluation tasks.
+
+The external agent operates independently and does not inherit codev's authenticated application actions.
+
+3.8 codev PLUS and AI-Assisted Features
+
+codev PLUS provides expanded platform functionality, including the AI-assisted post creator.
+
+The platform also includes membership management, AI usage tracking, and PayPal payment workflows.
+
+4. Reviewer Access and Demonstration Guide
+
+This section provides reviewers with a starting point for exploring the working platform and its integrations.
+
+4.1 Platform Access
+
+Live application:
+https://codev-agentic-web.onrender.com
+
+A dedicated demonstration account is provided for evaluating the platform's supported PLUS functionality.
+
+Detail| Access
+Demo email| "<DEMO_EMAIL>"
+Demo password| "<DEMO_PASSWORD>"
 Membership| PLUS
 
-Recommended evaluation path
+Use a dedicated demonstration account containing non-sensitive test data. Do not use personal or production credentials.
 
-1. Explore the developer workspace and its main sections.
-2. Review the Offers and Requests workflows.
-3. Open the Technical Articles section.
-4. Use the Control Center to retrieve and manage supported platform content.
-5. Explore Agent Atlas interaction and its consent flow.
-6. Test the AI-assisted post creator available to PLUS members.
-7. Open a Confluence page containing the "codev-articles" macro to inspect the integrated article experience.
+4.2 Recommended Evaluation Path
 
-Demo environment notice: This is a shared account connected to the demo environment. Please avoid entering personal, confidential, or sensitive information. Changes made through the account may affect shared demo data.
+Reviewers can explore the platform in the following order:
+
+1. Open the developer workspace and inspect its main sections.
+2. Explore the Offers and Requests workflows.
+3. Open the Technical Articles section and inspect the available developer knowledge.
+4. Open the Control Center and test supported natural-language operations.
+5. Observe how the coordinating agent delegates tasks to specialist agents.
+6. Explore the Agent Atlas interaction and its consent process.
+7. Test the PLUS-enabled AI-assisted post creator.
+
+4.3 Evaluate the Confluence Integration
+
+The Confluence integration should be evaluated inside an actual Confluence environment.
+
+1. Install the codev Forge application using the installation link supplied with the project submission.
+2. Open Confluence and create or edit a page.
+3. Insert the "codev-articles" macro.
+4. Publish the page.
+5. Inspect the retrieved developer articles.
+6. Test article search and topic filtering.
+7. Expand an article preview.
+8. Open the full article in Confluence.
+
+This demonstrates the connection between codev's developer knowledge system and the Atlassian documentation environment.
+
+4.4 Shared Demonstration Environment
+
+The demonstration account is shared and connected to the live application.
+
+Reviewers should avoid entering personal, confidential, or sensitive information. Changes made through the account may affect the shared demonstration data.
+
+For installation-specific configuration and technical testing instructions, see the later sections of this README.
+
 
 5. Multi-Agent Architecture
 
