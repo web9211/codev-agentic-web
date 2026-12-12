@@ -2127,8 +2127,7 @@ app.get("/api/public/v1/articles", async (req, res) => {
              INNER JOIN user_account ua ON ua.user_id = a.user_id
              WHERE a.is_public = 1
              ORDER BY a.created_at DESC
-             LIMIT ? OFFSET ?`,
-            [limit, offset]
+             LIMIT ${limit} OFFSET ${offset}`
         );
 
         const articles = await Promise.all(rows.map(async row => {
