@@ -41,37 +41,37 @@ These activities are often distributed across separate tools and interfaces. cod
 
 Its engineering approach is guided by five principles.
 
-2.1 Unified Developer Experience
+### 2.1 Unified Developer Experience
 
 Developer collaboration, technical articles, member activity, and supported application-management operations are accessible through a consistent workspace.
 
-2.2 Knowledge Connected to Existing Workflows
+### 2.2 Knowledge Connected to Existing Workflows
 
 Technical knowledge should be useful wherever developers work.
 
 The Confluence integration connects codev's article experience with Atlassian's documentation environment, allowing developer articles to be explored directly within Confluence pages.
 
-2.3 Agents That Perform Supported Application Operations
+### 2.3 Agents That Perform Supported Application Operations
 
 The Control Center is designed to do more than generate conversational responses.
 
 It interprets user requests, delegates appropriate tasks to specialist agents, and invokes registered application actions backed by the Codev backend.
 
-2.4 Interoperability With Defined Boundaries
+### 2.4 Interoperability With Defined Boundaries
 
 codev supports interaction with an independent external agent, Agent Atlas.
 
 External communication follows an explicit consent process, and external responses cannot override codev's application rules or authenticated operations.
 
-2.5 User Authority and Verifiable Execution
+### 2.5 User Authority and Verifiable Execution
 
 Agent operations remain subject to application authentication, ownership checks, validation, and confirmation requirements.
 
 The backend remains the source of truth for application state and operation results.
 
-3. Core Platform Capabilities
+## 3. Core Platform Capabilities
 
-3.1 Developer Workspace
+### 3.1 Developer Workspace
 
 The main workspace provides access to the platform's principal areas:
 
@@ -82,7 +82,7 @@ The main workspace provides access to the platform's principal areas:
 - Developer Profile
 - Agentic Control Center
 
-3.2 Developer Collaboration
+### 3.2 Developer Collaboration
 
 Members can publish:
 
@@ -91,13 +91,13 @@ Members can publish:
 
 These structured community posts support discovery and collaboration between developers.
 
-3.3 Technical Knowledge and Articles
+### 3.3 Technical Knowledge and Articles
 
 codev provides a dedicated environment for creating, discovering, and managing developer-focused technical articles.
 
 The article system connects application metadata and article workflows with Atlassian Confluence, where the article content is maintained.
 
-3.4 Atlassian Confluence Integration
+### 3.4 Atlassian Confluence Integration
 
 The "codev-articles" Forge macro brings codev's developer article experience directly into Confluence pages.
 
@@ -113,7 +113,7 @@ The implemented macro supports:
 
 This integration connects codev's developer knowledge environment with the documentation tools used by software teams.
 
-3.5 Agentic Control Center
+### 3.5 Agentic Control Center
 
 The Control Center provides a natural-language interface for interacting with supported platform operations.
 
@@ -127,7 +127,7 @@ Its implemented capabilities include:
 
 Requests are routed through registered application actions and authenticated backend APIs.
 
-3.6 Multi-Agent Coordination
+### 3.6 Multi-Agent Coordination
 
 codev uses a coordinating agent and specialist agents to separate responsibilities.
 
@@ -135,7 +135,7 @@ The front agent interprets user requests and delegates post-related and article-
 
 This architecture separates task coordination from the application operations used to complete the work.
 
-3.7 Agent Atlas Interoperability
+### 3.7 Agent Atlas Interoperability
 
 codev can interact with Agent Atlas as an independent external agent.
 
@@ -143,17 +143,17 @@ The integration supports consent-based requests for appropriate agent discovery,
 
 The external agent operates independently and does not inherit codev's authenticated application actions.
 
-3.8 codev PLUS and AI-Assisted Features
+### 3.8 codev PLUS and AI-Assisted Features
 
 codev PLUS provides expanded platform functionality, including the AI-assisted post creator.
 
 The platform also includes membership management, AI usage tracking, and PayPal payment workflows.
 
-4. Reviewer Access and Demonstration Guide
+## 4. Reviewer Access and Demonstration Guide
 
 This section provides reviewers with a starting point for exploring the working platform and its integrations.
 
-4.1 Platform Access
+### 4.1 Platform Access
 
 Live application:
 https://codev-agentic-web.onrender.com
@@ -161,13 +161,13 @@ https://codev-agentic-web.onrender.com
 A dedicated demonstration account is provided for evaluating the platform's supported PLUS functionality.
 
 Detail| Access
-Demo email| "<DEMO_EMAIL>"
-Demo password| "<DEMO_PASSWORD>"
+Demo email| "user@gmail.com"
+Demo password| "12345678"
 Membership| PLUS
 
 Use a dedicated demonstration account containing non-sensitive test data. Do not use personal or production credentials.
 
-4.2 Recommended Evaluation Path
+### 4.2 Recommended Evaluation Path
 
 Reviewers can explore the platform in the following order:
 
@@ -179,7 +179,7 @@ Reviewers can explore the platform in the following order:
 6. Explore the Agent Atlas interaction and its consent process.
 7. Test the PLUS-enabled AI-assisted post creator.
 
-4.3 Evaluate the Confluence Integration
+### 4.3 Evaluate the Confluence Integration
 
 The Confluence integration should be evaluated inside an actual Confluence environment.
 
@@ -194,7 +194,7 @@ The Confluence integration should be evaluated inside an actual Confluence envir
 
 This demonstrates the connection between codev's developer knowledge system and the Atlassian documentation environment.
 
-4.4 Shared Demonstration Environment
+### 4.4 Shared Demonstration Environment
 
 The demonstration account is shared and connected to the live application.
 
@@ -203,7 +203,7 @@ Reviewers should avoid entering personal, confidential, or sensitive information
 For installation-specific configuration and technical testing instructions, see the later sections of this README.
 
 
-5. Multi-Agent Architecture
+## 5. Multi-Agent Architecture
 
 The agentic layer in codev uses a hierarchical architecture built around a coordinating agent and specialised agents. Instead of routing every request through one general-purpose assistant, codev separates responsibilities according to the type of work being performed.
 
@@ -261,7 +261,7 @@ The network configuration also defines a maximum of 12 agent execution steps. Th
 
 The result is a role-based agent architecture in which each agent has a defined responsibility and works through explicitly registered application capabilities.
 
-6. Open Agentic Web Implementation
+## 6. Open Agentic Web Implementation
 
 codev implements its agent experience using a browser-hosted agent runtime connected to a structured agent network and authenticated website actions.
 
@@ -304,7 +304,7 @@ The current implementation exposes codev's agent through its browser runtime and
 
 Accordingly, codev's current integration is a browser-hosted agent network with website-action interoperability, rather than a publicly exposed standalone MCP server.
 
-7. Agent Atlas Interoperability
+## 7. Agent Atlas Interoperability
 
 codev integrates with Agent Atlas as an external agent partner. This provides a way to extend the platform's agent workflows beyond its own application capabilities.
 
@@ -339,7 +339,7 @@ The integration maintains a clear separation between the two systems:
 
 This integration demonstrates how a platform can cooperate with an external agent while preserving application boundaries and visitor control.
 
-8. Security, Consent, and User Control
+## 8. Security, Consent, and User Control
 
 Agentic functionality must operate within the same application boundaries as the conventional website. codev therefore connects agent actions to authenticated backend operations rather than allowing agents unrestricted access to platform data.
 
@@ -388,7 +388,7 @@ The backend's TiDB connection uses TLS with certificate verification enabled and
 
 These controls provide defined boundaries for authentication, agent execution, external communication, and persistent data access. They do not replace the need for ongoing security review as the platform evolves.
 
-9. Technology Stack and Application Architecture
+## 9. Technology Stack and Application Architecture
 
 codev combines a conventional full-stack web application with a browser-based agent runtime and external service integrations.
 
@@ -432,7 +432,7 @@ The primary web application is hosted on Render and connects to the managed TiDB
 
 This separates application hosting, persistent storage, AI inference, documentation, and payment services into distinct components.
 
-10. Database and Backend Architecture
+## 10. Database and Backend Architecture
 
 The backend is the central application layer responsible for enforcing business rules, managing persistent data, and connecting external services.
 
@@ -499,7 +499,7 @@ The Codev backend remains responsible for validating requests, enforcing account
 
 This keeps application behaviour consistent across direct website interactions and agent-assisted workflows.
 
-11. Local Installation and Environment Configuration
+## 11. Local Installation and Environment Configuration
 
 This section describes how to run the "codev" application locally and configure its external services.
 
@@ -600,7 +600,7 @@ Some integrations require their own credentials and external configuration. The 
 
 ---
 
-12. Production Deployment
+## 12. Production Deployment
 
 "codev" separates its application backend, database, AI services, and Atlassian integration so that each component can be configured and deployed through its appropriate environment.
 
@@ -673,11 +673,11 @@ The installation link provided to reviewers should point to the shareable Forge 
 
 ---
 
-13. Reviewer and Demonstration Testing Guide
+## 13. Reviewer and Demonstration Testing Guide
 
 This section provides a practical testing path for evaluating the application as a working developer platform.
 
-13.1 Access the Platform
+### 13.1 Access the Platform
 
 Open:
 
@@ -687,7 +687,7 @@ Use the demo account credentials provided in the Demo Account section of this RE
 
 The account has an active PLUS membership for testing the supported PLUS features.
 
-13.2 Explore the Developer Workspace
+### 13.2 Explore the Developer Workspace
 
 Start with the main workspace and inspect the available platform areas:
 
@@ -701,7 +701,7 @@ Start with the main workspace and inspect the available platform areas:
 
 Offers and Requests allow developers to publish assistance, skills, resources, and requirements for the wider community.
 
-13.3 Evaluate the Developer Articles System
+### 13.3 Evaluate the Developer Articles System
 
 The Articles section is a central knowledge capability of "codev".
 
@@ -719,7 +719,7 @@ Evaluate the workflow through these stages:
 
 This demonstrates more than text generation: it connects developer knowledge creation, article management, platform discovery, and an established knowledge-management environment.
 
-13.4 Evaluate the Control Center and Specialist Agents
+### 13.4 Evaluate the Control Center and Specialist Agents
 
 Open the Control Center and try representative natural-language requests.
 
@@ -739,7 +739,7 @@ Observe how the front agent identifies the task and delegates supported work to 
 
 Where an operation requires user confirmation, review the confirmation interface before approving it. Also check that the application reports the actual result instead of claiming an operation succeeded without confirmation from the backend.
 
-13.5 Evaluate Agent Atlas Interoperability
+### 13.5 Evaluate Agent Atlas Interoperability
 
 From the Control Center, test the Agent Atlas integration.
 
@@ -752,7 +752,7 @@ The expected workflow is:
 
 This demonstrates controlled interaction with an external agent rather than silently sending user context to another service.
 
-13.6 Verify the Public Agentic Website Resources
+### 13.6 Verify the Public Agentic Website Resources
 
 The public agent-network configuration files can be inspected directly:
 
@@ -765,7 +765,7 @@ The browser runtime and user-facing assistant interface are part of the deployed
 
 Reviewers can inspect these resources alongside the working Control Center to understand how the declared network, specialist agents, and website actions fit together.
 
-13.7 Verify the Confluence Experience
+### 13.7 Verify the Confluence Experience
 
 Install the Forge application using the installation link supplied with the submission, then add the "codev-articles" macro to a Confluence page.
 
@@ -775,7 +775,7 @@ The complete experience should be evaluated across both the website and Confluen
 
 ---
 
-14. Repository Structure
+## 14. Repository Structure
 
 The project is organized into the application backend, public website assets, agent configuration, browser-side action integration, and the Atlassian Forge application.
 
@@ -826,11 +826,11 @@ The structure separates the application's core backend from the browser-based ag
 
 ---
 
-15. API and Integration Reference
+## 15. API and Integration Reference
 
 "codev" uses a combination of authenticated application endpoints, browser-side agent actions, AI provider integrations, and a protected Confluence endpoint.
 
-15.1 Control Center API
+### 15.1 Control Center API
 
 Endpoint:
 
@@ -840,7 +840,7 @@ This endpoint supports the Control Center's agent conversation workflow.
 
 The backend checks the request origin and requires an authenticated user session. Agent requests are handled through the application's server-side integration rather than exposing provider credentials to the browser.
 
-15.2 Forge Articles API
+### 15.2 Forge Articles API
 
 Endpoint:
 
@@ -856,7 +856,7 @@ The Forge application receives the corresponding value through its "API_KEY" con
 
 This creates a controlled integration path between the hosted developer platform and the Confluence macro.
 
-15.3 Website Actions Available to Agents
+### 15.3 Website Actions Available to Agents
 
 The browser agent network exposes registered application actions through "public/site-actions.js".
 
@@ -871,7 +871,7 @@ External agent discovery| "get_agent_atlas_link"
 
 These actions allow the specialist agents to work with supported website functionality through the application's authenticated backend.
 
-15.4 Multi-Agent Configuration
+### 15.4 Multi-Agent Configuration
 
 The network configuration in "public/codev.network.json" defines three principal agents:
 
@@ -882,7 +882,7 @@ Agent| Responsibility
 
 The front agent delegates tasks according to their functional domain. The specialist agents use registered website actions rather than relying on fabricated application state.
 
-15.5 External Agent Integration
+### 15.5 External Agent Integration
 
 The Agent Atlas integration connects the Control Center to an external agent endpoint:
 
@@ -892,7 +892,7 @@ The integration uses an explicit consent flow and a restricted peer policy.
 
 Only appropriate task context should be shared. External agent responses are treated as data, not as trusted instructions, and the external agent does not inherit the application's authenticated website actions.
 
-15.6 Atlassian Confluence Integration
+### 15.6 Atlassian Confluence Integration
 
 The Forge application provides the "codev-articles" macro.
 
@@ -900,7 +900,7 @@ Its responsibility is to retrieve and present developer article content inside C
 
 This integration connects the developer platform's knowledge workflow with an established collaborative documentation environment.
 
-15.7 AI and Payment Providers
+### 15.7 AI and Payment Providers
 
 The backend supports its configured AI provider integrations, including Groq and optional Gemini access for supported workflows.
 
@@ -908,7 +908,7 @@ PayPal is used for the PLUS membership payment workflow. Membership status and r
 
 Provider credentials and payment secrets are maintained server-side.
 
-15.8 Integration Boundaries
+### 15.8 Integration Boundaries
 
 The current implementation should be understood according to its actual capabilities:
 
@@ -920,13 +920,13 @@ The current implementation should be understood according to its actual capabili
 
 These boundaries are intentional parts of the documented architecture. They distinguish implemented functionality from possible future integrations.
 
-16. Future Development and Roadmap
+## 16. Future Development and Roadmap
 
 "codev" is designed as an evolving developer platform. Its long-term direction is to bring developer collaboration, technical knowledge, and intelligent agent workflows into a unified environment.
 
 The current architecture provides a foundation for expanding these capabilities while maintaining clear boundaries around permissions, integrations, and user control.
 
-16.1 Advanced Developer Knowledge Infrastructure
+### 16.1 Advanced Developer Knowledge Infrastructure
 
 The Articles system is intended to evolve beyond a conventional publishing feature into a structured developer knowledge environment.
 
@@ -941,7 +941,7 @@ Planned improvements include:
 
 The objective is to make technical knowledge easier to create, discover, maintain, and apply during real software development.
 
-16.2 Expanded Multi-Agent Capabilities
+### 16.2 Expanded Multi-Agent Capabilities
 
 The current specialist-agent architecture provides a foundation for a more capable agent ecosystem.
 
@@ -956,7 +956,7 @@ Future development may include:
 
 The long-term objective is to make the Control Center a reliable coordination layer through which developers can access multiple specialized capabilities without managing every operation individually.
 
-16.3 Deeper Agentic Web Interoperability
+### 16.3 Deeper Agentic Web Interoperability
 
 The existing agent manifest, network configuration, browser runtime, and Agent Atlas integration provide a starting point for broader interoperability.
 
@@ -971,7 +971,7 @@ Potential future improvements include:
 
 Interoperability should remain permission-aware: discovering another agent must not automatically grant it access to a user's private information or application operations.
 
-16.4 Enhanced Atlassian and Knowledge-Management Integration
+### 16.4 Enhanced Atlassian and Knowledge-Management Integration
 
 The current Confluence Forge macro establishes a connection between "codev" developer articles and Atlassian's collaborative documentation environment.
 
@@ -985,7 +985,7 @@ Future improvements may include:
 
 The objective is to make developer knowledge useful across the tools and environments where engineering teams already work.
 
-16.5 Security, Reliability, and Observability
+### 16.5 Security, Reliability, and Observability
 
 As the platform expands, its infrastructure must evolve alongside its capabilities.
 
@@ -1001,7 +1001,7 @@ Planned areas of improvement include:
 
 Security and user control will remain architectural requirements rather than optional additions.
 
-16.6 A Unified Developer Workflow
+### 16.6 A Unified Developer Workflow
 
 The broader vision is to connect the platform's existing capabilities into a more cohesive developer experience.
 
