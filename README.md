@@ -1,4 +1,4 @@
-#codev
+# codev
 
 An agent-enabled developer platform connecting technical knowledge, collaboration, and intelligent workflows.
 
@@ -19,7 +19,7 @@ Project links
 
 ---
 
-##1. Project Overview
+## 1. Project Overview
 
 codev is a full-stack developer platform designed to connect three important parts of the software development experience:
 
@@ -33,7 +33,7 @@ The platform's knowledge experience is particularly important. Technical article
 
 The result is a platform that combines developer collaboration, knowledge discovery, documentation integration, and controlled agent execution.
 
-##2. Product Vision and Engineering Principles
+## 2. Product Vision and Engineering Principles
 
 Software teams work across multiple environments to exchange technical knowledge, coordinate contributions, maintain documentation, and complete application tasks.
 
