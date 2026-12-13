@@ -2119,6 +2119,11 @@ app.get("/api/public/v1/articles", async (req, res) => {
         const limit = Math.max(1, Math.min(50, parseInt(req.query.limit, 10) || 20));
         const offset = (page - 1) * limit;
 
+        const [[countRow]] = await pool.execute(
+            "SELECT COUNT(*) AS total FROM articles WHERE is_public = 1"
+        );
+        const total = Number(countRow?.total || 0);
+
         const [rows] = await pool.execute(
             `SELECT a.article_id, a.tags, a.confluence_page_id,
                     a.confluence_url, a.created_at, a.updated_at,
@@ -2169,6 +2174,7 @@ app.get("/api/public/v1/articles", async (req, res) => {
             success: true,
             page,
             limit,
+            total,
             articles
         });
     } catch (error) {
