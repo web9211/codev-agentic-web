@@ -773,6 +773,33 @@ Verify that the macro retrieves the article information from the protected "code
 
 The complete experience should be evaluated across both the website and Confluence rather than treating the macro as an isolated static demonstration.
 
+### 13.8 Evaluate the Codev Knowledge Agent in Atlassian Rovo
+
+The Forge app also includes a native Atlassian Rovo agent called Codev Knowledge Agent. It allows users to discover technical articles published on Codev directly through Rovo.
+
+How to test:
+
+1. Open the Codegeist demonstration Confluence site: https://one-atlas-rdce.atlassian.net
+
+2. Open Atlassian Rovo.
+
+3. Select Codev Knowledge Agent.
+
+4. Ask:
+   
+   «Find Codev articles about Node.js. Return the five most relevant technical articles with their titles, authors, tags, short excerpts, and original Confluence links. Clearly identify each result as a Codev source.»
+
+Expected behaviour:
+
+- Searches Codev's public article catalogue through the Codev public articles API.
+- Retrieves all available pages rather than searching only the first page.
+- Ranks relevant articles and returns up to five results.
+- Includes article titles, authors, tags, excerpts, and original Confluence links.
+- Reports the number of public articles searched and matching results.
+- Clearly identifies the results as Codev sources.
+
+Scope: The agent searches Codev's public article catalogue, not the entire Confluence workspace. Its search action is read-only and does not create, edit, or delete articles.
+
 ---
 
 ## 14. Repository Structure
@@ -900,13 +927,45 @@ Its responsibility is to retrieve and present developer article content inside C
 
 This integration connects the developer platform's knowledge workflow with an established collaborative documentation environment.
 
-### 15.7 AI and Payment Providers
+### 15.7 Native Atlassian Rovo Agent
 
-The backend supports its configured AI provider integrations, including Groq and optional Gemini access for supported workflows.
+The Forge application includes a native Atlassian Rovo agent that connects Codev's public technical article catalogue to Atlassian's agent experience.
 
-PayPal is used for the PLUS membership payment workflow. Membership status and related usage information are handled through the backend.
+Agent configuration
 
-Provider credentials and payment secrets are maintained server-side.
+- Agent name: Codev Knowledge Agent
+- Forge module: "rovo:agent"
+- Action name: Search Codev Articles
+- Action key: "search-codev-articles"
+- Function key: "searchCodevArticles"
+
+Article retrieval
+
+The agent retrieves articles through the Codev public API:
+
+"GET https://codev-agentic-web.onrender.com/api/public/v1/articles?limit=50&page=1"
+
+The action follows the API's pagination metadata to retrieve the complete available public article catalogue. It validates the returned records and pagination information before ranking relevant articles.
+
+Search results
+
+The action returns up to five relevant articles, including:
+
+- Article title
+- Author
+- Tags
+- Short excerpt
+- Original Confluence article URL
+
+It also reports the number of public articles searched and the number of matching results. If complete retrieval cannot be verified, the action reports incomplete coverage rather than presenting a partial search as complete.
+
+Permissions and scope
+
+The Rovo action is read-only. It searches only articles available through Codev's public article API and does not access private website data or perform content-management operations.
+
+Relationship with the Confluence macro
+
+The existing "codev-articles" Forge macro displays Codev articles within Confluence pages. The native Rovo agent provides a conversational way to search the same Codev knowledge catalogue. Both integrations use Codev's public article infrastructure but serve different user experiences.
 
 ### 15.8 Integration Boundaries
 
