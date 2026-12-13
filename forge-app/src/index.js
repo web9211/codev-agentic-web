@@ -3,8 +3,7 @@ import { fetch } from '@forge/api';
 
 const resolver = new Resolver();
 
-const CODEV_PUBLIC_ARTICLES_URL =
-  'https://codev-agentic-web.onrender.com/api/public/v1/articles?limit=50&page=1';
+const CODEV_PUBLIC_ARTICLES_URL = 'https://codev-agentic-web.onrender.com/api/public/v1/articles';
 const MAX_QUERY_LENGTH = 250;
 const MAX_RESULTS = 5;
 const MAX_EXCERPT_LENGTH = 520;
@@ -202,7 +201,7 @@ export const searchCodevArticles = async (payload = {}) => {
     return {
       success: false,
       message: 'Please provide a more specific technical search query.',
-      coverage: 'Latest 50 public Codev articles',
+      coverage: 'Not searched',
       articles: [],
     };
   }
@@ -214,39 +213,71 @@ export const searchCodevArticles = async (payload = {}) => {
     return {
       success: false,
       message: 'The query does not contain enough searchable technical terms.',
-      coverage: 'Latest 50 public Codev articles',
+      coverage: 'Not searched',
       articles: [],
     };
   }
 
   try {
-    const response = await fetch(CODEV_PUBLIC_ARTICLES_URL, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-    });
+    const fetchPage = async (page) => {
+      const pageUrl = new URL(CODEV_PUBLIC_ARTICLES_URL);
+      pageUrl.searchParams.set('limit', '50');
+      pageUrl.searchParams.set('page', String(page));
 
-    if (!response.ok) {
-      console.error('Codev public article API returned HTTP', response.status);
-      return {
-        success: false,
-        message: 'The Codev article service is temporarily unavailable.',
-        coverage: 'Latest 50 public Codev articles',
-        articles: [],
-      };
+      const response = await fetch(pageUrl.toString(), {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+      });
+
+      if (!response.ok) {
+        throw new Error('Codev API returned HTTP ' + response.status);
+      }
+
+      const data = await response.json();
+
+      if (
+        !data?.success ||
+        !Array.isArray(data.articles) ||
+        Number(data.page) !== page ||
+        !Number.isInteger(Number(data.total)) ||
+        Number(data.total) < 0 ||
+        !Number.isInteger(Number(data.limit)) ||
+        Number(data.limit) < 1
+      ) {
+        throw new Error('Invalid paginated Codev article response.');
+      }
+
+      return data;
+    };
+
+    const firstPage = await fetchPage(1);
+    const total = Number(firstPage.total);
+    const pageSize = Number(firstPage.limit);
+    const pageCount = Math.ceil(total / pageSize);
+    const allArticles = [...firstPage.articles];
+
+    for (let page = 2; page <= pageCount; page++) {
+      const nextPage = await fetchPage(page);
+
+      if (
+        Number(nextPage.total) !== total ||
+        Number(nextPage.limit) !== pageSize ||
+        Number(nextPage.page) !== page
+      ) {
+        throw new Error('Article count or pagination changed during search.');
+      }
+
+      allArticles.push(...nextPage.articles);
     }
 
-    const data = await response.json();
-
-    if (!data?.success || !Array.isArray(data.articles)) {
-      return {
-        success: false,
-        message: 'Codev returned an unexpected article response.',
-        coverage: 'Latest 50 public Codev articles',
-        articles: [],
-      };
+    if (allArticles.length !== total) {
+      throw new Error(
+        'Incomplete Codev search: expected ' + total +
+        ' articles but retrieved ' + allArticles.length + '.'
+      );
     }
 
-    const ranked = data.articles
+    const ranked = allArticles
       .map(article => ({
         article,
         score: scoreArticle(article, normalizedQuery, terms),
@@ -269,8 +300,9 @@ export const searchCodevArticles = async (payload = {}) => {
     return {
       success: true,
       query,
-      coverage: 'Latest 50 public Codev articles',
-      searchedArticleCount: data.articles.length,
+      coverage: 'All ' + total + ' public Codev articles',
+      searchedArticleCount: allArticles.length,
+      totalAvailableArticleCount: total,
       totalMatches: ranked.length,
       returnedCount: articles.length,
       articles,
@@ -280,8 +312,8 @@ export const searchCodevArticles = async (payload = {}) => {
 
     return {
       success: false,
-      message: 'Unable to search Codev public articles right now.',
-      coverage: 'Latest 50 public Codev articles',
+      message: 'Unable to complete the full Codev article search.',
+      coverage: 'Search incomplete',
       articles: [],
     };
   }
