@@ -973,11 +973,12 @@ The current implementation should be understood according to its actual capabili
 
 - The agent network uses a browser runtime and authenticated website actions.
 - The manifest does not declare an available public MCP facade.
-- The Confluence integration is a Forge macro.
-- The current Forge manifest does not declare Rovo agent, Rovo connector, or Atlassian MCP modules.
+- The Confluence integration includes a Forge macro.
+- The Forge application includes the native Codev Knowledge Agent for Atlassian Rovo.
+- The Rovo agent searches Codev's public article catalogue through the public API and provides read-only search functionality.
 - The Agent Atlas connection is an external peer integration with explicit consent controls.
 
-These boundaries are intentional parts of the documented architecture. They distinguish implemented functionality from possible future integrations.
+These boundaries distinguish the implemented integrations and their permissions from possible future capabilities.
 
 ## 16. Future Development and Roadmap
 
